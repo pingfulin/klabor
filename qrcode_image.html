@@ -1,34 +1,137 @@
 <!DOCTYPE html>
-<html>
-<header>
-	<meta charset=UTF-8 />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>網址QR_CODE產生器</title>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-
-</header>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網址 QR Code 產生器｜勞工局新聞及行程預約</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
 <body>
-<form id="myForm">
-<input id="qr_url" name="qr_url" type="text" placeholder="請輸入要載為QR的網址" />
-<p></P>
-<input type="button" id="qr_start" value="產生QR-CODE" />
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">勞工局新聞及行程預約</a>
+      <ul class="nav-list" style="display: flex;">
+        <li class="nav-item"><a class="nav-link" href="index.html">← 返回預約首頁</a></li>
+        <li class="nav-item"><a class="nav-link active" href="qrcode_image.html">QR Code 產生器</a></li>
+      </ul>
+    </div>
+  </header>
 
-</form>
-<hr>
-<img id="qr_img" style="float:center;width:200px;height:200px;">
+  <main class="container container-narrow">
+    <section class="card">
+      <div class="card-header">
+        <h1 class="card-title">網址 QR Code 產生器</h1>
+        <p class="card-subtitle">純前端即時產生，支援一鍵下載 PNG 圖檔供公文、海報與簡報使用。</p>
+      </div>
+
+      <div id="qrError" class="alert alert-danger" style="display: none;" role="alert"></div>
+
+      <form id="qrForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="qr_url">輸入網址或文字 <span class="badge-req">必填</span></label>
+          <input id="qr_url" name="qr_url" type="text" class="form-control req" required placeholder="例如：https://pingfulin.github.io/klabor/">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="qr_size">圖片尺寸</label>
+          <select id="qr_size" class="form-control opt">
+            <option value="200" selected>標準 (200 × 200)</option>
+            <option value="300">大型 (300 × 300)</option>
+            <option value="400">高解析列印用 (400 × 400)</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="qr_start" class="btn btn-primary">產生 QR Code</button>
+          <button type="button" id="qr_download" class="btn btn-success" disabled>下載 PNG 圖片</button>
+          <button type="button" id="qr_clear" class="btn btn-secondary">清除</button>
+        </div>
+      </form>
+
+      <div id="qrResultWrap" style="display: none; margin-top: 24px; text-align: center;">
+        <div id="qr_container" style="display: inline-block; padding: 14px; background: #fff; border: 1px solid #E6D9CC; border-radius: 10px;"></div>
+        <p id="qr_caption" class="form-hint" style="margin-top: 10px; word-break: break-all;"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("qrForm");
+      const urlInput = document.getElementById("qr_url");
+      const sizeSelect = document.getElementById("qr_size");
+      const wrap = document.getElementById("qrResultWrap");
+      const container = document.getElementById("qr_container");
+      const caption = document.getElementById("qr_caption");
+      const errorBox = document.getElementById("qrError");
+      const downloadBtn = document.getElementById("qr_download");
+      const clearBtn = document.getElementById("qr_clear");
+
+      function generate() {
+        const text = urlInput.value.trim();
+        if (!text) {
+          errorBox.textContent = "⚠️ 請先輸入要轉換成 QR Code 的網址或文字！";
+          errorBox.style.display = "block";
+          urlInput.focus();
+          return;
+        }
+        errorBox.style.display = "none";
+        const size = Number(sizeSelect.value) || 200;
+
+        container.innerHTML = "";
+        wrap.style.display = "block";
+        caption.textContent = text;
+
+        if (typeof window.QRCode === "function") {
+          new window.QRCode(container, {
+            text: text,
+            width: size,
+            height: size,
+            correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+          });
+          downloadBtn.disabled = false;
+        } else {
+          const img = document.createElement("img");
+          img.src = "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size + "&data=" + encodeURIComponent(text);
+          img.alt = "QR Code";
+          img.width = size;
+          img.height = size;
+          container.appendChild(img);
+          downloadBtn.disabled = true;
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        generate();
+      });
+
+      downloadBtn.addEventListener("click", function () {
+        const canvas = container.querySelector("canvas");
+        const img = container.querySelector("img");
+        let dataUrl = "";
+        if (canvas) {
+          dataUrl = canvas.toDataURL("image/png");
+        } else if (img && img.src.startsWith("data:")) {
+          dataUrl = img.src;
+        }
+        if (!dataUrl) return;
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "qrcode.png";
+        a.click();
+      });
+
+      clearBtn.addEventListener("click", function () {
+        urlInput.value = "";
+        container.innerHTML = "";
+        wrap.style.display = "none";
+        errorBox.style.display = "none";
+        downloadBtn.disabled = true;
+        urlInput.focus();
+      });
+    })();
+  </script>
 </body>
-
- <script>
-$( "#qr_start" ).click(function() {
- var url_trans = $("#qr_url").val();
- var url_trans1 = "https://chart.apis.google.com/chart?cht=qr&choe=UTF-8&chs=200x200&chl=" + encodeURI(url_trans); 
-  if (url_trans !== "") {
-  $("#qr_img").attr("src", url_trans1);
-  $("#qr_url").val("");
-  }
-  });
-
-</script>
 </html>
-

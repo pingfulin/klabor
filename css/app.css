@@ -1,0 +1,850 @@
+/* 高雄市政府勞工局 新聞及局長行程預約系統
+   配色主題：晨光暖橘 × 奶油拿鐵（溫暖柔和風） */
+:root {
+  --primary: #9A5536;
+  --primary-hover: #7F4329;
+  --primary-soft: #F6E9DF;
+  --accent: #D48A28;
+  --accent-bg: #FFF7E6;
+  --success: #3D7A54;
+  --success-hover: #316444;
+  --success-bg: #EEF7F0;
+  --danger: #C81E1E;
+  --danger-bg: #FEF2F2;
+  --text: #3B2F2A;
+  --text-muted: #76635A;
+  --border: #E6D9CC;
+  --border-strong: #D4C1AE;
+  --bg: #FAF5EF;
+  --card-bg: #FFFFFF;
+  --req-bg: #FFF9E6;
+  --opt-bg: #FBF7F2;
+  --valid-bg: #EEF7F0;
+  --radius: 12px;
+  --shadow: 0 3px 14px rgba(102, 64, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#bookingCard,
+#calendarSection {
+  scroll-margin-top: 72px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+/* 橫幅導覽列 */
+.topbar {
+  background: linear-gradient(135deg, #9A5536 0%, #B36843 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(90, 48, 28, 0.18);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #FFFDF9;
+  text-decoration: none;
+  padding: 13px 0;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.nav-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: block;
+  color: #FFF6EE;
+  text-decoration: none;
+  padding: 12px 11px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 195px;
+  background: #FFFDFB;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(90, 48, 28, 0.16);
+  padding: 6px 0;
+  z-index: 60;
+}
+
+.nav-item:hover > .dropdown-menu,
+.nav-item:focus-within > .dropdown-menu,
+.nav-item.open > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 15px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* 主容器 */
+.container {
+  max-width: 900px;
+  margin: 22px auto 44px;
+  padding: 0 16px;
+}
+
+.container-narrow {
+  max-width: 780px;
+}
+
+/* 步驟條 */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  background: var(--card-bg);
+  padding: 13px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #EFE4D8;
+  color: #6B5346;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.step.active .step-num {
+  background: var(--primary);
+  color: #fff;
+}
+
+.step.done {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.step.done .step-num {
+  background: var(--success);
+  color: #fff;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  margin-bottom: 22px;
+}
+
+.card-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #EFE4D8;
+  padding-bottom: 14px;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  color: var(--primary);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid #E5CBB8;
+  transition: background-color 0.15s;
+}
+
+.chip-link:hover {
+  background: #EDD8C7;
+}
+
+/* 提示與警告區塊（加大字體與視覺對比，讓輸入者清楚辨識） */
+.alert {
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  border: 1.5px solid transparent;
+  border-left-width: 6px;
+}
+
+.alert-info {
+  background: #F6EFE8;
+  border-color: #E2CFC0;
+  border-left-color: var(--primary);
+  color: #5D3320;
+}
+
+.alert-warning {
+  background: var(--accent-bg);
+  border-color: #F2D29B;
+  border-left-color: var(--accent);
+  color: #7C4A03;
+}
+
+.alert-danger {
+  font-size: 1.22rem;
+  background: var(--danger-bg);
+  border-color: #F8B4B4;
+  border-left-color: var(--danger);
+  color: #991B1B;
+  box-shadow: 0 2px 10px rgba(200, 30, 30, 0.12);
+}
+
+.alert-success {
+  background: var(--success-bg);
+  border-color: #B7DEC2;
+  border-left-color: var(--success);
+  color: #1F5132;
+}
+
+/* 表單樣式 */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+  color: #4A372E;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-req {
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #FDE8E8;
+  color: #B42318;
+  font-weight: 700;
+}
+
+.badge-opt {
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #F3E8DC;
+  color: #7A543E;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  background-color: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(154, 85, 54, 0.18);
+}
+
+.form-control.req {
+  background-color: var(--req-bg);
+}
+
+.form-control.req:valid {
+  background-color: var(--valid-bg);
+  border-color: #8FC49F;
+}
+
+.form-control.opt {
+  background-color: var(--opt-bg);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: #F2ECE6;
+  color: #7A6B62;
+  cursor: not-allowed;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 112px;
+}
+
+/* 日期 + 24 小時制（10 分鐘單位）組合列 */
+.datetime-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.datetime-row .date-field {
+  flex: 1 1 160px;
+}
+
+.time-selects {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+
+.time-selects select.form-control {
+  width: auto;
+  min-width: 84px;
+  padding-right: 8px;
+}
+
+.time-sep {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.form-hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.radio-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.radio-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* 按鈕 */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, transform 0.05s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--success-hover);
+}
+
+.btn-secondary {
+  background-color: #EAE0D5;
+  color: #4A372E;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #DECFC0;
+}
+
+.btn-outline {
+  background-color: #fff;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary-soft);
+}
+
+.btn-lg {
+  padding: 13px 26px;
+  font-size: 1.06rem;
+}
+
+/* 日曆頁籤 */
+.calendar-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cal-tab {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFDFB;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.cal-tab:hover {
+  background: var(--primary-soft);
+}
+
+.cal-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.calendar-panel {
+  display: none;
+}
+
+.calendar-panel.active {
+  display: block;
+}
+
+.calendar-frame {
+  width: 100%;
+  height: 480px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* 摘要清單（步驟 2 / 3） */
+.summary-box {
+  background: #FCF9F5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.summary-row {
+  display: flex;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #E6D9CC;
+  font-size: 0.96rem;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-key {
+  min-width: 96px;
+  font-weight: 700;
+  color: #6B5346;
+  flex-shrink: 0;
+}
+
+.summary-val {
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.summary-val a {
+  color: var(--primary);
+}
+
+/* 檢核表 QR Code 與項目 */
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.qr-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  background: #FFFDFB;
+}
+
+.qr-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.qr-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 150px;
+}
+
+.checklist-section {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: #FFFDFB;
+}
+
+.checklist-section.highlighted {
+  border: 2px solid var(--accent);
+  background: #FFFBF2;
+}
+
+.checklist-section h3 {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  color: var(--primary);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.checklist-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.signature-box {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-strong);
+  font-weight: 700;
+}
+
+/* Loading 遮罩 */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(59, 47, 42, 0.5);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.loading-overlay.show {
+  display: flex;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFF7E6;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast 通知 */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #4A3228;
+  color: #FFFDF9;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(59, 47, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 頁尾 */
+.site-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 18px 16px;
+}
+
+.site-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* 行動版適配 */
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav-list {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 10px;
+  }
+
+  .nav-list.open {
+    display: flex;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px 0 4px 16px;
+  }
+
+  .dropdown-menu a {
+    color: #FFF6EE;
+  }
+
+  .dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .stepper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-frame {
+    height: 400px;
+  }
+
+  .alert {
+    font-size: 1.08rem;
+  }
+
+  .alert-danger {
+    font-size: 1.14rem;
+  }
+}

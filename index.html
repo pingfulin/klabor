@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勞工局新聞及局長行程預約</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body id="home">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">勞工局新聞及行程預約</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="切換選單">選單 ☰</button>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item"><a class="nav-link" href="#bookingCard">新增排程</a></li>
+        <li class="nav-item"><a class="nav-link" href="#calendarSection">行程查詢</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-link">Mail 核定檔 ▾</button>
+          <div class="dropdown-menu">
+            <a id="mail_to" target="_blank" rel="noopener noreferrer">新聞稿與照片</a>
+            <a id="mail_to1" target="_blank" rel="noopener noreferrer">採訪通知</a>
+            <a id="mail_to2" target="_blank" rel="noopener noreferrer">局長行程</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://groups.google.com/forum/?hl=zh-TW#!forum/kcglabornews" target="_blank" rel="noopener noreferrer">露出張貼</a>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link">輿情回應 ▾</button>
+          <div class="dropdown-menu">
+            <a href="%E5%8B%9E%E5%B7%A5%E5%B1%80%E8%BC%BF%E6%83%85%E5%9B%9E%E8%A6%86%E8%A1%A81090826.docx" target="_blank" rel="noopener noreferrer">回應表格式 (.docx)</a>
+            <a id="news_back" target="_blank" rel="noopener noreferrer">寄交回應檔案</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link">各式申請表 ▾</button>
+          <div class="dropdown-menu">
+            <a href="%E9%82%80%E7%B4%84%E5%B8%82%E9%95%B7%E5%87%BA%E5%B8%AD%E6%B4%BB%E5%8B%95%E7%94%B3%E8%AB%8B%E8%A1%A8.docx" target="_blank" rel="noopener noreferrer">市長行程邀約 (.docx)</a>
+            <a href="%E6%96%B0%E8%81%9E%E5%B1%80%E5%85%AC%E5%85%B1%E8%B3%87%E8%A8%8A%E7%99%BC%E5%B8%83%E7%94%B3%E8%AB%8B%E8%A1%A8.docx" target="_blank" rel="noopener noreferrer">公共資訊發布申請 (.docx)</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="mail_to3" target="_blank" rel="noopener noreferrer">Mail 廠商初稿</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="qrcode_image.html">QR Code 產生器</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 步驟進度 -->
+    <div class="stepper" aria-label="預約步驟">
+      <div class="step active">
+        <span class="step-num">1</span>
+        <span>填寫預約資料</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span>寄信與推播通知</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>列印檢核表陳核</span>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="alert alert-danger">⚠️ 您的瀏覽器未開啟 JavaScript，請先啟用後才能操作本預約系統！</div>
+    </noscript>
+    <div id="noJsAlert" class="alert alert-warning">正在載入系統，請稍候...</div>
+
+    <!-- 預約表單卡片 -->
+    <section class="card" id="bookingCard">
+      <div class="card-header">
+        <h1 class="card-title">預約新聞或局長行程</h1>
+        <div class="alert alert-warning" style="margin: 12px 0 10px;">
+          ⚠️ 同時有[局長行程/新聞稿/採訪通知]應分別預約。
+        </div>
+        <p class="card-subtitle">請先至下方「行程查詢」確認時段後再填寫。淡黃底為必填欄位，填寫完成將轉為柔綠底。</p>
+        <div class="quick-links">
+          <a class="chip-link" href="%E6%96%B0%E8%81%9E%E7%A8%BF%E6%A0%BC%E5%BC%8F1090923.docx" target="_blank" rel="noopener noreferrer">📄 下載新聞稿格式</a>
+          <a class="chip-link" href="%E6%8E%A1%E8%A8%AA%E9%80%9A%E7%9F%A5%E6%A0%BC%E5%BC%8F1090923.docx" target="_blank" rel="noopener noreferrer">📄 下載採訪通知格式</a>
+          <a class="chip-link" href="#calendarSection">📅 查看目前行程日曆</a>
+        </div>
+      </div>
+
+      <!-- 醒目大字警告提示區 -->
+      <div id="chiefWarningBox" class="alert alert-warning" style="display: none;">
+        ⚠️ 提醒：週二上午為市政會議，請勿安排局長行程！時間採 24 小時制（每 10 分鐘為單位）。
+      </div>
+      <div id="formError" class="alert alert-danger" style="display: none;" role="alert"></div>
+
+      <form id="myForm" novalidate>
+        <div class="form-grid">
+          <!-- 排程種類 -->
+          <div class="form-group">
+            <label class="form-label" for="kind_s">排程種類 <span class="badge-req">必填</span></label>
+            <select id="kind_s" class="form-control req" required>
+              <option value="" selected disabled>請選擇排程種類</option>
+              <option value="新聞稿">新聞稿</option>
+              <option value="採訪通知">採訪通知</option>
+              <option value="局長行程">局長行程</option>
+            </select>
+          </div>
+
+          <!-- 業務單位 -->
+          <div class="form-group">
+            <label class="form-label" for="depart">業務單位 <span class="badge-req">必填</span></label>
+            <select id="depart" class="form-control req" required>
+              <option value="" selected disabled>請選擇業務單位</option>
+            </select>
+          </div>
+
+          <!-- 開始日期／時間（24 小時制、10 分鐘為單位） -->
+          <div class="form-group full">
+            <label class="form-label" for="m_date"><span id="startDateLabelText">開始日期／時間</span> <span class="badge-req">必填</span></label>
+            <div class="datetime-row">
+              <input type="date" id="m_date" class="form-control req date-field" required autocomplete="off">
+              <div class="time-selects" id="startTimeWrap" style="display: none;">
+                <select id="m_hour" class="form-control req" aria-label="開始小時（24小時制）" disabled></select>
+                <span class="time-sep">:</span>
+                <select id="m_min" class="form-control req" aria-label="開始分鐘（每10分鐘）" disabled></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 結束日期／時間（24 小時制、10 分鐘為單位） -->
+          <div class="form-group full">
+            <label class="form-label" for="m_date_en"><span id="endDateLabelText">結束日期／時間</span> <span id="endDateBadge" class="badge-req">必填</span></label>
+            <div class="datetime-row">
+              <input type="date" id="m_date_en" class="form-control req date-field" required autocomplete="off">
+              <div class="time-selects" id="endTimeWrap" style="display: none;">
+                <select id="m_hour_en" class="form-control req" aria-label="結束小時（24小時制）" disabled></select>
+                <span class="time-sep">:</span>
+                <select id="m_min_en" class="form-control req" aria-label="結束分鐘（每10分鐘）" disabled></select>
+              </div>
+            </div>
+            <span class="form-hint" id="dateModeHint">新聞稿及採訪通知僅需選擇「發布日期」即可，無需選擇時間。</span>
+          </div>
+
+          <!-- 主題 -->
+          <div class="form-group full">
+            <label class="form-label" for="tw_cnam">主題 <span class="badge-req">必填</span></label>
+            <div class="radio-row">
+              <label class="radio-option" for="name_y">
+                <input type="radio" id="name_y" name="name_radio" value="name_y" checked>
+                公開主題
+              </label>
+              <label class="radio-option" for="name_n">
+                <input type="radio" id="name_n" name="name_radio" value="name_n">
+                不公開主題
+              </label>
+            </div>
+            <input id="tw_cnam" name="tw_cnam" type="text" class="form-control req" required autocomplete="off" maxlength="60" placeholder="請輸入新聞或行程主題（最多 60 字）">
+          </div>
+
+          <!-- 地址地點 -->
+          <div class="form-group full">
+            <label class="form-label" for="tw_adr">地址地點 <span id="adrBadge" class="badge-opt">選填</span></label>
+            <div class="radio-row">
+              <label class="radio-option" for="adr_y">
+                <input type="radio" id="adr_y" name="adr_radio" value="adr_y" checked>
+                公開地址
+              </label>
+              <label class="radio-option" for="adr_n">
+                <input type="radio" id="adr_n" name="adr_radio" value="adr_n">
+                不公開地址（稽查行程適用）
+              </label>
+            </div>
+            <input id="tw_adr" name="tw_adr" type="text" class="form-control opt" list="commonAddresses" maxlength="60" placeholder="局長行程必填，可從常用地址下拉選取或自行輸入（最多 60 字）">
+            <datalist id="commonAddresses"></datalist>
+          </div>
+
+          <!-- 主要承辦人 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_man1">主要承辦人 <span class="badge-req">必填</span></label>
+            <input id="tw_man1" name="tw_man1" type="text" class="form-control req" required maxlength="10" placeholder="請填寫承辦人姓名（非科長）">
+          </div>
+
+          <!-- 電話 1 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_teln1">電話 1 <span class="badge-req">必填</span></label>
+            <input id="tw_teln1" name="tw_teln1" type="text" class="form-control req" required maxlength="20" pattern="07[2-9][0-9]{6},[0-9]+" title="格式：07XXXXXXX,分機（無分機請輸入 9）" placeholder="格式：078124613,108（無分機請填 ,9）">
+          </div>
+
+          <!-- 手機 1 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_tel1">手機 1 <span class="badge-opt">選填</span></label>
+            <input id="tw_tel1" name="tw_tel1" type="tel" class="form-control opt" maxlength="12" pattern="09\d{8}" title="格式：09XXXXXXXX" placeholder="格式：09XXXXXXXX">
+          </div>
+
+          <!-- 第二承辦人 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_man2">第二承辦人 <span class="badge-opt">選填</span></label>
+            <input id="tw_man2" name="tw_man2" type="text" class="form-control opt" maxlength="10" placeholder="找不到主要承辦人時的代理人">
+          </div>
+
+          <!-- 電話 2 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_teln2">電話 2 <span class="badge-opt">選填</span></label>
+            <input id="tw_teln2" name="tw_teln2" type="text" class="form-control opt" maxlength="20" pattern="07[2-9][0-9]{6},[0-9]+" title="格式：07XXXXXXX,分機（無分機請輸入 9）" placeholder="格式：078124613,108（無分機請填 ,9）">
+          </div>
+
+          <!-- 手機 2 -->
+          <div class="form-group">
+            <label class="form-label" for="tw_tel2">手機 2 <span class="badge-opt">選填</span></label>
+            <input id="tw_tel2" name="tw_tel2" type="tel" class="form-control opt" maxlength="12" pattern="09\d{8}" title="格式：09XXXXXXXX" placeholder="格式：09XXXXXXXX">
+          </div>
+
+          <!-- 行程說明 -->
+          <div class="form-group full">
+            <label class="form-label" for="tw_oth">行程說明 <span id="othBadge" class="badge-opt">局長行程專用</span></label>
+            <textarea id="tw_oth" name="tw_oth" class="form-control opt" rows="4" maxlength="200" placeholder="局長行程必填：請註明局長到場與離席時間、流程重點（最多 200 字）" disabled></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">下一步：產生預約連結 →</button>
+          <button type="reset" id="reset1" class="btn btn-secondary">清除重填</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 行程查詢日曆區 -->
+    <section class="card" id="calendarSection">
+      <div class="card-header">
+        <h2 class="card-title">行程查詢日曆</h2>
+        <p class="card-subtitle">點選下方頁籤即可切換查看各日曆。<a href="#home" id="backToTopLink">回頂端 ↑</a></p>
+      </div>
+      <div class="calendar-tabs" id="calendarTabs" role="tablist"></div>
+      <div id="calendarPanels"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Designed by 炳賦 ｜ 新聞窗口：<a href="tel:+886-7-8124613,108">07-8124613 轉 108</a> ｜ 局長行程窗口：<a href="tel:+886-7-8124613,821">07-8124613 轉 821</a>
+  </footer>
+
+  <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <div class="loading-text">正在處理中，請稍候...</div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,64 +1,83 @@
-@page{
+@page {
   size: A4 portrait;
-  margin: 1.5cm;
-  orphans:4;
-  widows:2;
-}
-@media print{
-.no-print {
-display:none;
-}
-h1, h2, h3, h4, h5, h6 {
-  page-break-after:avoid;
-  page-break-inside:avoid
-}
-h1+p, h2+p, h3+p {
-  page-break-before: avoid;
-}
-a {
-  page-break-inside:avoid
-}
-img{
-  page-break-after: avoid;
-  page-break-inside: avoid;
-}
-table, blockquote{
-  page-break-inside: avoid;
-}
-ul, ol, dl {
-  page-break-before:avoid;
-}
-/* 如架構本身用一組一組的 DIV 包住，也可強制設定每組 DIV 會各自切成一頁 */
-div.pageBlock{
-  page-break-before: always;
-}
-header nav, footer, video, audio, object, embed {
-  display: none;
-}
-body{
-  width: 100%;
-  margin: 0;
-  float: none;
-  line-height: 1.5;
-  font-size: 12pt;
-}
-img {
-  max-width: 100%;
-}
-a:link, a:visited, a {
-  background: transparent;
-  color: #222;
-  font-weight: bold;
-  text-decoration: underline;
-  text-align: left;
-  word-wrap: break-word; /*避免網址過長超出頁面*/
-}
-a[href^="http://"]:after, a[href^="https://"]:after {
-  content:none !important;
-
-}
-thead{
-  display: table-header-group; /* 表格即使分頁也會顯示表頭 */
+  margin: 1.4cm;
 }
 
+@media print {
+  .no-print,
+  header,
+  nav,
+  footer,
+  .stepper,
+  .btn-row,
+  .loading-overlay,
+  .toast {
+    display: none !important;
+  }
+
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11.5pt;
+    line-height: 1.5;
+  }
+
+  .container,
+  .container-narrow {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card-title {
+    color: #000 !important;
+    font-size: 16pt;
+    text-align: center;
+  }
+
+  .qr-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px;
+    page-break-inside: avoid;
+  }
+
+  .qr-card,
+  .summary-box,
+  .checklist-section {
+    border: 1px solid #888 !important;
+    background: #fff !important;
+    page-break-inside: avoid;
+  }
+
+  .checklist-section h3,
+  .qr-card h3 {
+    color: #000 !important;
+  }
+
+  a,
+  a:link,
+  a:visited {
+    color: #000 !important;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  .signature-box {
+    margin-top: 24px;
+    padding-top: 12px;
+    min-height: 70px;
+    border-top: 1px solid #000 !important;
+    page-break-inside: avoid;
+  }
 }
