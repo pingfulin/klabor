@@ -9,11 +9,11 @@ window.KLABOR_CONFIG = {
   // 【資安建議】請將 gas/shortener_proxy.gs 部署至 Google Apps Script，
   // 並將部署後的 Web App URL 填入 proxyUrl，完成後即可清空下方 reurlApiKey / picseeToken 並更換金鑰。
   shortener: {
-    proxyUrl: "",
+    proxyUrl: "https://script.google.com/macros/s/AKfycbzeCIXIJ1jwyuYmlY9HYqrm7EDGVr3okB4X5hfvKiGbwaQENef3QiM2tCQ5DHu53GQzgQ/exec",
     reurlEndpoint: "https://api.reurl.cc/shorten",
-    reurlApiKey: "4070ff49d794e13c16543b663c974755ecd1b235959b04df8a38b58d65165567c4f5d6",
+    
     picseeEndpoint: "https://api.pics.ee/v1/links",
-    picseeToken: "72acf7ad91b30c3eb53e911e9887bb2c2c013d12"
+   
   },
 
   // Telegram 推播通知 (Google Apps Script Web App)
